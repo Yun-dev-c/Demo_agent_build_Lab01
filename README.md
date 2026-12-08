@@ -1,5 +1,21 @@
 # Robotics Fleet Operations Platform
 
+## Delivery handoff — Lab 16
+
+The current local main baseline is `553b525`. It contains the complete local command/receipt integration, observability and Lab 14 acceptance entry point. The historical lab sections below record implementation steps. Use these delivery guides for the current operational handoff.
+
+| Guide | Purpose |
+|---|---|
+| [As-built architecture](docs/as_built_architecture.md) | Source-based Mermaid diagrams, boundaries, branch inventory and requirement gaps |
+| [Deployment guide](docs/deployment_guide.md) | Configuration, startup, migrations, topics, readiness, smoke checks and safe shutdown |
+| [Operational runbook](docs/operations_runbook.md) | Eleven failure scenarios, diagnostics, recovery and consistency risks |
+| [Limitations and deferred work](docs/limitations_and_deferred_work.md) | Reliability, security, persistence and delivery gaps |
+| [Lab 16 human acceptance](docs/acceptance/lab16-uat.md) | Pending handoff checks, evidence and explicit deferrals |
+
+Lab 15 remains on `lab15-ci-integration`, inspected at `b1e1b31`. The project owner confirmed its hosted GitHub Actions execution succeeded. Its workflow, bounded ROS2 discovery probes and thirteen-checkpoint acceptance enhancements are branch-specific. Main has the twelve-checkpoint Lab 14 suite. Read branch files with `git show lab15-ci-integration:.github/workflows/lab15-ci.yml` or `git show lab15-ci-integration:docs/acceptance/lab15-uat.md` without switching branches.
+
+Mandatory merge-gate validation is **DEFERRED** by owner decision. GHCR image publishing and Kubernetes deployment are planned and remain unimplemented on the inspected refs. Lab 16 makes documentation changes and performs lightweight consistency checks. Live deployment, smoke and recovery acceptance remain pending. Full Lab 14/Lab 15 reruns require explicit approval during this milestone.
+
 ## Week 1 / Lab 1
 
 Use Docker Desktop in Linux-container mode with Docker Compose. Compose builds the ASP.NET Core skeleton with the official .NET 10 LTS SDK image. The Windows host can use the stack without a local .NET SDK.
